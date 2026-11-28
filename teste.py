@@ -66,3 +66,45 @@ if not lista_ex:
 
 quantidade = 2.6
 print(isinstance(quantidade, int))
+
+
+estoque = ["Cloro", "Algicida"]
+backup = estoque
+
+backup.append("Decantador")
+
+estoque = ["Bicarbonato"]
+
+print(backup)
+print(estoque)
+
+clientes = [
+    {"nome": "Ramon", "cidade": "Jacuí"},
+    {"nome": "Carlos", "cidade": "Guaxupé"}
+]
+
+backup = clientes.copy()
+
+backup[1]["cidade"] = "Itamogi"
+backup.append({"nome": "Mariana", "cidade": "Passos"})
+
+print(clientes, backup)
+
+from copy import deepcopy
+
+estoque = {
+    "produtos": ["Cloro", "Algicida"],
+    "quantidade": 10
+}
+
+backup = estoque.copy()
+backup_profundo = deepcopy(estoque)
+
+backup["produtos"].append("Decantador")
+backup["quantidade"] = 20
+
+backup_profundo["produtos"].append("Barrilha")
+backup_profundo["quantidade"] = 30
+print(estoque)
+print(backup)
+print(backup_profundo)
