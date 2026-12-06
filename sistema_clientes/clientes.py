@@ -1,19 +1,18 @@
 import csv
 from arquivos import CAMINHO_ARQUIVO, reescrever_arquivo, garantir_diretorio
 
+
 def registrar_cliente(nome, telefone, cidade):
 
     header = ["nome", "telefone", "cidade"]
-    cliente = {
-        "nome": nome,
-        "telefone": telefone,
-        "cidade": cidade
-    }
+    cliente = {"nome": nome, "telefone": telefone, "cidade": cidade}
 
     garantir_diretorio()
 
-    criar_cabecalho = (not CAMINHO_ARQUIVO.exists() or CAMINHO_ARQUIVO.stat().st_size == 0)
-        
+    criar_cabecalho = (
+        not CAMINHO_ARQUIVO.exists() or CAMINHO_ARQUIVO.stat().st_size == 0
+    )
+
     with CAMINHO_ARQUIVO.open("a", newline="", encoding="utf-8") as arquivo:
         escritor = csv.DictWriter(arquivo, fieldnames=header)
 
@@ -23,6 +22,7 @@ def registrar_cliente(nome, telefone, cidade):
         escritor.writerow(cliente)
 
     return True
+
 
 def buscar_cliente(nome_procurado):
 
@@ -38,6 +38,7 @@ def buscar_cliente(nome_procurado):
 
         return None
 
+
 def listar_clientes():
 
     if not CAMINHO_ARQUIVO.exists():
@@ -48,6 +49,7 @@ def listar_clientes():
         clientes = list(csv.DictReader(arquivo))
 
     return clientes
+
 
 def atualizar_cidade(nome_procurado, nova_cidade):
     clientes = listar_clientes()
@@ -68,6 +70,7 @@ def atualizar_cidade(nome_procurado, nova_cidade):
 
     reescrever_arquivo(clientes)
     return True
+
 
 def excluir_cliente(nome_procurado):
     clientes = listar_clientes()
