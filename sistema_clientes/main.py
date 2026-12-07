@@ -37,7 +37,12 @@ while True:
             print(cliente["nome"], cliente["telefone"], cliente["cidade"])
 
     elif opcao == "3":
-        ...
+        clientes = listar_clientes()
+
+        for cliente in clientes:
+            print(
+                f"Cliente: {cliente["nome"]} - Telefone: {cliente["telefone"]} - Cidade: {cliente["cidade"]}"
+            )
     elif opcao == "4":
         ...
     elif opcao == "5":
