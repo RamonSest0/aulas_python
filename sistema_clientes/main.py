@@ -45,6 +45,7 @@ while True:
             )
     elif opcao == "4":
         ...
+        #agora aqui
     elif opcao == "5":
         ...
     elif opcao == "0":
