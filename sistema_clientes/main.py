@@ -16,7 +16,7 @@ def menu():
             "3 - Listar clientes\n"
             "4 - Atualizar cidade\n"
             "5 - Excluir cliente\n"
-            "0 - Sair"
+            "0 - Sair\n"
         )
 
         if opcao == "1":
